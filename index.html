@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto JSP - Diseño de Interfaces</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+        }
+        
+        .container {
+            width: 1000px;
+            margin: 20px auto;
+            background-color: white;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        
+        td {
+            vertical-align: top;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        
+        .front2 {
+            background-color: #e0e0e0;
+            height: 80px;
+        }
+        
+        .front2-title {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .front2-menu {
+            text-align: right;
+            padding: 5px;
+        }
+        
+        .front2-menu table {
+            width: auto;
+            margin-left: auto;
+            border: none;
+        }
+        
+        .front2-menu td {
+            border: none;
+            padding: 5px 15px;
+            cursor: pointer;
+        }
+        
+        .front2-menu td:hover {
+            background-color: #d0d0d0;
+        }
+        
+        .front1 {
+            background-color: #f5f5f5;
+            width: 200px;
+        }
+        
+        .front1-menu {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .front1-menu li {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            cursor: pointer;
+        }
+        
+        .front1-menu li:hover {
+            background-color: #ddd;
+        }
+        
+        .front3 {
+            height: 500px;
+        }
+        
+        .front3 iframe {
+            width: 100%;
+            height: 100%;
+            border: 1px solid #ccc;
+            background-color: white;
+        }
+        
+        .form-container {
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .report-info {
+            padding: 20px;
+        }
+        
+        .report-info h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .report-info p {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .welcome-message {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .welcome-message img {
+            max-width: 80%;
+            height: auto;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .user-table th, .user-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        .user-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        
+        .user-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .user-table tr:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .success-message {
+            background-color: #dff0d8;
+            color: #3c763d;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Index.jsp - Página principal -->
+    <div class="container">
+        <table>
+            <!-- Fila 1: Front 2 -->
+            <tr>
+                <td colspan="2" class="front2">
+                    <div class="front2-title">Diseño de Interfaces</div>
+                    <div class="front2-menu">
+                        <table>
+                            <tr>
+                                <td>Usuario</td>
+                                <td>Salir</td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+            
+            <!-- Fila 2: Front 1 y Front 3 -->
+            <tr>
+                <!-- Front 1 -->
+                <td class="front1">
+                    <ul class="front1-menu">
+                        <li onclick="loadPage('frontPrincipal')">Menú</li>
+                        <li onclick="loadPage('registroUsuario')">Registro de usuario</li>
+                        <li onclick="loadPage('reporte')">Reporte</li>
+                    </ul>
+                </td>
+                
+                <!-- Front 3 -->
+                <td class="front3">
+                    <iframe id="contentFrame" name="contentFrame"></iframe>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        // Almacenamiento para usuarios registrados
+        let usuariosRegistrados = JSON.parse(localStorage.getItem('usuarios')) || [];
+        
+        // Función para guardar usuario
+        function guardarUsuario(usuario) {
+            usuariosRegistrados.push(usuario);
+            localStorage.setItem('usuarios', JSON.stringify(usuariosRegistrados));
+        }
+        
+        // Función para cargar páginas en el iframe
+        function loadPage(page) {
+            const iframe = document.getElementById('contentFrame');
+            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+            
+            // Limpiar el contenido del iframe
+            iframeDoc.open();
+            iframeDoc.write('<!DOCTYPE html><html><head><title>Contenido</title></head><body></body></html>');
+            iframeDoc.close();
+            
+            if (page === 'registroUsuario') {
+                iframeDoc.body.innerHTML = `
+                    <div class="form-container">
+                        <h2>Registro de Usuario</h2>
+                        <form id="registroForm">
+                            <div class="form-group">
+                                <label for="identificacion">Identificación:</label>
+                                <input type="text" id="identificacion" name="identificacion" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="nombres">Nombres:</label>
+                                <input type="text" id="nombres" name="nombres" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="apellidos">Apellidos:</label>
+                                <input type="text" id="apellidos" name="apellidos" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="direccion">Dirección:</label>
+                                <input type="text" id="direccion" name="direccion" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="telefono">Teléfono:</label>
+                                <input type="tel" id="telefono" name="telefono" required>
+                            </div>
+                            
+                            <button type="button" id="guardarBtn">Guardar</button>
+                        </form>
+                        
+                        <div id="resultado" class="result">
+                            <h3>Datos Registrados:</h3>
+                            <p><strong>Identificación:</strong> <span id="res-identificacion"></span></p>
+                            <p><strong>Nombres:</strong> <span id="res-nombres"></span></p>
+                            <p><strong>Apellidos:</strong> <span id="res-apellidos"></span></p>
+                            <p><strong>Dirección:</strong> <span id="res-direccion"></span></p>
+                            <p><strong>Teléfono:</strong> <span id="res-telefono"></span></p>
+                        </div>
+                        
+                        <div id="successMessage" class="success-message">
+                            Usuario registrado correctamente!
+                        </div>
+                    </div>
+                `;
+                
+                // Aplicar estilos al contenido del iframe
+                const style = iframeDoc.createElement('style');
+                style.textContent = `
+                    body {
+                        font-family: Arial, sans-serif;
+                        margin: 0;
+                        padding: 0;
+                        background-color: white;
+                    }
+                    .form-container {
+                        padding: 20px;
+                    }
+                    .form-group {
+                        margin-bottom: 15px;
+                    }
+                    .form-group label {
+                        display: block;
+                        margin-bottom: 5px;
+                        font-weight: bold;
+                    }
+                    .form-group input {
+                        width: 100%;
+                        padding: 8px;
+                        border: 1px solid #ccc;
+                        border-radius: 4px;
+                    }
+                    button {
+                        background-color: #4CAF50;
+                        color: white;
+                        padding: 10px 15px;
+                        border: none;
+                        border-radius: 4px;
+                        cursor: pointer;
+                    }
+                    button:hover {
+                        background-color: #45a049;
+                    }
+                    .result {
+                        margin-top: 20px;
+                        padding: 15px;
+                        background-color: #f9f9f9;
+                        border: 1px solid #ddd;
+                        border-radius: 4px;
+                        display: none;
+                    }
+                    .success-message {
+                        background-color: #dff0d8;
+                        color: #3c763d;
+                        padding: 10px;
+                        border-radius: 4px;
+                        margin-top: 15px;
+                        display: none;
+                    }
+                `;
+                iframeDoc.head.appendChild(style);
+                
+                // Agregar evento al botón de guardar
+                iframeDoc.getElementById('guardarBtn').addEventListener('click', function() {
+                    const form = iframeDoc.getElementById('registroForm');
+                    const identificacion = form.identificacion.value;
+                    const nombres = form.nombres.value;
+                    const apellidos = form.apellidos.value;
+                    const direccion = form.direccion.value;
+                    const telefono = form.telefono.value;
+                    
+                    // Validar que todos los campos estén llenos
+                    if (!identificacion || !nombres || !apellidos || !direccion || !telefono) {
+                        alert('Por favor, complete todos los campos');
+                        return;
+                    }
+                    
+                    // Mostrar los datos en la sección de resultados
+                    iframeDoc.getElementById('res-identificacion').textContent = identificacion;
+                    iframeDoc.getElementById('res-nombres').textContent = nombres;
+                    iframeDoc.getElementById('res-apellidos').textContent = apellidos;
+                    iframeDoc.getElementById('res-direccion').textContent = direccion;
+                    iframeDoc.getElementById('res-telefono').textContent = telefono;
+                    
+                    // Mostrar la sección de resultados
+                    iframeDoc.getElementById('resultado').style.display = 'block';
+                    
+                    // Crear objeto usuario
+                    const usuario = {
+                        identificacion: identificacion,
+                        nombres: nombres,
+                        apellidos: apellidos,
+                        direccion: direccion,
+                        telefono: telefono
+                    };
+                    
+                    // Enviar mensaje a la ventana principal para guardar el usuario
+                    window.postMessage({
+                        type: 'guardarUsuario',
+                        usuario: usuario
+                    }, '*');
+                    
+                    // Mostrar mensaje de éxito
+                    iframeDoc.getElementById('successMessage').style.display = 'block';
+                    
+                    // Limpiar el formulario
+                    form.reset();
+                });
+            } else if (page === 'reporte') {
+                // Obtener usuarios registrados
+                const usuarios = JSON.parse(localStorage.getItem('usuarios')) || [];
+                
+                let usuariosHTML = '';
+                if (usuarios.length > 0) {
+                    usuariosHTML = `
+                        <h3>Usuarios Registrados</h3>
+                        <table class="user-table">
+                            <tr>
+                                <th>ID</th>
+                                <th>Identificación</th>
+                                <th>Nombres</th>
+                                <th>Apellidos</th>
+                                <th>Dirección</th>
+                                <th>Teléfono</th>
+                            </tr>
+                    `;
+                    
+                    usuarios.forEach((usuario, index) => {
+                        usuariosHTML += `
+                            <tr>
+                                <td>${index + 1}</td>
+                                <td>${usuario.identificacion}</td>
+                                <td>${usuario.nombres}</td>
+                                <td>${usuario.apellidos}</td>
+                                <td>${usuario.direccion}</td>
+                                <td>${usuario.telefono}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    usuariosHTML += '</table>';
+                } else {
+                    usuariosHTML = '<p>No hay usuarios registrados.</p>';
+                }
+                
+                iframeDoc.body.innerHTML = `
+                    <div class="report-info">
+                        <h2>Reporte del Sistema</h2>
+                        <p><strong>Nombre de la asignatura:</strong> Diseño de Interfaces</p>
+                        <p><strong>Nombre del tema:</strong> Desarrollo de aplicaciones JSP</p>
+                        <p><strong>Nombre del programa:</strong> Ingeniería de Sistemas</p>
+                        <p><strong>Nombre de la facultad:</strong> Facultad de Ingeniería</p>
+                        
+                        ${usuariosHTML}
+                    </div>
+                `;
+                
+                // Aplicar estilos al contenido del iframe
+                const style = iframeDoc.createElement('style');
+                style.textContent = `
+                    body {
+                        font-family: Arial, sans-serif;
+                        margin: 0;
+                        padding: 0;
+                        background-color: white;
+                    }
+                    .report-info {
+                        padding: 20px;
+                    }
+                    .report-info h3 {
+                        margin-top: 0;
+                        color: #333;
+                    }
+                    .report-info p {
+                        margin-bottom: 10px;
+                        padding-bottom: 10px;
+                        border-bottom: 1px solid #eee;
+                    }
+                    .user-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-top: 20px;
+                    }
+                    .user-table th, .user-table td {
+                        border: 1px solid #ddd;
+                        padding: 8px;
+                        text-align: left;
+                    }
+                    .user-table th {
+                        background-color: #f2f2f2;
+                        font-weight: bold;
+                    }
+                    .user-table tr:nth-child(even) {
+                        background-color: #f9f9f9;
+                    }
+                    .user-table tr:hover {
+                        background-color: #f1f1f1;
+                    }
+                `;
+                iframeDoc.head.appendChild(style);
+            } else {
+                iframeDoc.body.innerHTML = `
+                    <div class="welcome-message">
+                        <h2>Bienvenido al Sistema</h2>
+                        <p>Este es el sistema de gestión desarrollado en JSP para la asignatura de Diseño de Interfaces.</p>
+                        <p>Utilice el menú lateral para navegar entre las diferentes opciones.</p>
+                        <img src="https://cdn.pixabay.com/photo/2018/05/18/15/30/web-design-3411373_960_720.jpg" alt="Diseño de Interfaces">
+                    </div>
+                `;
+                
+                // Aplicar estilos al contenido del iframe
+                const style = iframeDoc.createElement('style');
+                style.textContent = `
+                    body {
+                        font-family: Arial, sans-serif;
+                        margin: 0;
+                        padding: 0;
+                        background-color: white;
+                    }
+                    .welcome-message {
+                        text-align: center;
+                        padding: 40px 20px;
+                    }
+                    .welcome-message img {
+                        max-width: 80%;
+                        height: auto;
+                        margin-top: 20px;
+                        border: 1px solid #ddd;
+                        border-radius: 5px;
+                    }
+                `;
+                iframeDoc.head.appendChild(style);
+            }
+        }
+        
+        // Escuchar mensajes desde el iframe
+        window.addEventListener('message', function(event) {
+            if (event.data.type === 'guardarUsuario') {
+                guardarUsuario(event.data.usuario);
+                console.log('Usuario recibido y guardado:', event.data.usuario);
+            }
+        });
+        
+        // Cargar la página principal al iniciar
+        window.onload = function() {
+            loadPage('frontPrincipal');
+        };
+    </script>
+</body>
+</html>
